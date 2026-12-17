@@ -1,7 +1,13 @@
 
 import pytest
 
-from src.task_manager import add_task, complete_task, get_pending_tasks, get_tasks
+from src.task_manager import (
+    add_task,
+    complete_task,
+    delete_task,
+    get_pending_tasks,
+    get_tasks,
+)
 
 
 def test_add_task():
@@ -55,3 +61,40 @@ def test_add_empty_task():
 
     with pytest.raises(ValueError):
         add_task(tasks, "")
+
+
+def test_delete_task():
+    tasks = []
+
+    add_task(tasks, "Task One")
+    add_task(tasks, "Task Two")
+
+    result = delete_task(tasks, 1)
+
+    assert result is True
+    assert len(tasks) == 1
+    assert tasks[0]["title"] == "Task Two"
+
+
+def test_delete_nonexistent_task():
+    tasks = []
+
+    result = delete_task(tasks, 99)
+
+    assert result is False
+    assert len(tasks) == 0
+
+
+def test_new_task_has_unique_id_after_deletion():
+    tasks = []
+
+    add_task(tasks, "Task One")
+    add_task(tasks, "Task Two")
+
+    delete_task(tasks, 1)
+
+    add_task(tasks, "Task Three")
+
+    existing_ids = [task["id"] for task in tasks]
+
+    assert len(existing_ids) == len(set(existing_ids))
