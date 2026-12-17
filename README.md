@@ -195,5 +195,3 @@ This project includes configurations and documentation inspired by Claude Code w
 GitHub: [TSDeepthi](https://github.com/TSDeepthi)
 
 ---
-
-*CodeGuard AI — Building safer, cleaner and more reliable development workflows.*

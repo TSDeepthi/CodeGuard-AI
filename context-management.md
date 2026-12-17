@@ -1,75 +1,199 @@
+# CodeGuard AI
 
-# CodeGuard AI — Context Management
+**A Python-based software quality and development automation project inspired by Claude Code concepts and workflows.**
 
-## Objective
+CodeGuard AI demonstrates how structured project instructions, reusable development workflows, automated testing, code quality checks, and continuous integration can improve software development practices.
 
-Organise project instructions and supporting documentation so an AI coding assistant can understand the project efficiently.
+## Project Overview
 
-## 1. Project-Level Context
+The project uses a sample task management application called TaskFlow to demonstrate practical software engineering concepts, including:
 
-File: `CLAUDE.md`
+- Automated testing with Pytest
+- Code quality validation with Ruff
+- Test-Driven Development (TDD)
+- Structured planning workflows
+- Reusable Python code review instructions
+- Hook and permission configuration examples
+- Automated quality checks
+- GitHub Actions CI pipeline
 
-Contains:
-- Project overview.
-- Technology stack.
-- Project structure.
-- Coding standards.
-- Testing requirements.
-- Development workflow.
-- Safety rules.
+## Technology Stack
 
-## 2. Specialised Context
+| Technology | Purpose |
+|---|---|
+| Python | Application development |
+| Pytest | Automated testing |
+| Ruff | Linting and code quality |
+| Git | Version control |
+| GitHub | Source code hosting |
+| GitHub Actions | Continuous Integration |
 
-File: `.claude/skills/python-code-review/SKILL.md`
+## Project Structure
 
-Contains:
-- Python code review objectives.
-- Review checklist.
-- Validation commands.
-- Expected review output.
-- Safety guidelines.
+```text
+CodeGuard-AI/
+├── .claude/
+│   ├── skills/
+│   │   └── python-code-review/
+│   │       └── SKILL.md
+│   └── settings.json
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+├── scripts/
+│   ├── code_review.py
+│   ├── post_edit_hook.py
+│   └── run_quality_checks.py
+├── src/
+│   └── task_manager.py
+├── tests/
+│   └── test_task_manager.py
+├── CLAUDE.md
+├── context-management.md
+├── permission-policy.md
+├── planning-exercise.md
+├── main.py
+└── README.md
+```
 
-## 3. Planning Context
+## Features
 
-File: `planning-exercise.md`
+### 1. Task Management Application
 
-Contains:
-- Feature requirements.
-- Files affected.
-- Implementation steps.
-- Test cases.
-- Potential risks.
+TaskFlow supports:
+- Adding tasks
+- Completing tasks
+- Deleting tasks
+- Retrieving all tasks
+- Retrieving pending tasks
+- Maintaining unique task IDs
 
-## 4. Permission Context
+### 2. Automated Testing
 
-File: `.claude/settings.json`
+Pytest validates application functionality, including successful operations, invalid inputs, and task ID uniqueness.
 
-Contains:
-- Allowed operations.
-- Restricted operations.
-- Approval-required operations.
-- Hook configuration.
+### 3. Code Quality
 
-Supporting document: `permission-policy.md`
+Ruff checks Python files for formatting and code quality issues.
 
-## 5. Context Management Principles
+### 4. Development Workflow Demonstrations
 
-- Keep project instructions concise and relevant.
-- Separate general instructions from specialised workflows.
-- Avoid repeating the same information across documents.
-- Keep documentation updated when project structure changes.
-- Provide only the context relevant to the task.
+The repository includes Claude Code-compatible project instructions, a reusable Python review Skill definition, Hook configuration examples, permission settings, and planning documentation.
 
-## 6. Expected Benefits
+### 5. Local Automation
 
-- More consistent development workflows.
-- Better understanding of project requirements.
-- Reduced irrelevant context.
-- Easier project maintenance.
-- Clearer separation of responsibilities.
+Python scripts demonstrate code review, post-edit validation, and automated quality-check execution.
 
-## 7. Validation Note
+### 6. Continuous Integration
 
-These documents establish a structured context-management approach compatible with Claude Code conventions.
+GitHub Actions automatically runs Pytest and Ruff when code is pushed to or a pull request targets the `main` branch.
 
-Actual context loading and management behaviour has not been runtime-tested in Claude Code.
+## Getting Started
+
+### Prerequisites
+
+- Python 3.12 or later
+- Git
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/TSDeepthi/CodeGuard-AI.git
+cd CodeGuard-AI
+```
+
+Create a virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+Activate it on Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
+
+```bash
+pip install pytest ruff
+```
+
+### Run the application
+
+```bash
+python main.py
+```
+
+### Run automated tests
+
+```bash
+python -m pytest -v
+```
+
+### Run code quality checks
+
+```bash
+ruff check .
+```
+
+### Run the automated quality workflow
+
+```bash
+python scripts/run_quality_checks.py
+```
+
+### Run the local code review utility
+
+```bash
+python scripts/code_review.py src/task_manager.py
+```
+
+### Run the local post-edit validation demonstration
+
+```bash
+python scripts/post_edit_hook.py src/task_manager.py
+```
+
+## Testing and CI Results
+
+The current local test suite contains eight automated tests.
+
+The GitHub Actions workflow has successfully completed a CI run, including:
+- Repository checkout
+- Python setup
+- Dependency installation
+- Automated tests
+- Ruff validation
+
+## Claude Code Concepts
+
+This project includes configurations and documentation inspired by Claude Code workflows:
+
+- Project instructions using `CLAUDE.md`
+- Skill definition using `SKILL.md`
+- Hook configuration examples
+- Permission configuration examples
+- Planning and context-management documentation
+
+**Implementation note:** Claude Code itself was not used to execute this project. Its compatible configuration examples were authored and documented, while local Python scripts and GitHub Actions were independently executed and tested. Claude Code runtime behaviour has not been verified.
+
+## Future Improvements
+
+- Expand automated test coverage
+- Add more sophisticated code review checks
+- Improve automation and validation workflows
+- Expand CI pipeline capabilities
+
+## Author
+
+**Deepthi TS**
+
+GitHub: [TSDeepthi](https://github.com/TSDeepthi)
+
+---
+
+*CodeGuard AI — Building safer, cleaner and more reliable development workflows.*
