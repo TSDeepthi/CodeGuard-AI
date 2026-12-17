@@ -188,6 +188,39 @@ This project includes configurations and documentation inspired by Claude Code w
 - Improve automation and validation workflows
 - Expand CI pipeline capabilities
 
+## System Architecture
+
+The following diagram illustrates how the application, testing framework, automation scripts and CI pipeline work together.
+
+```mermaid
+flowchart TD
+    A["Developer"] --> B["CodeGuard AI"]
+
+    B --> C["Python Application"]
+    C --> D["Task Manager"]
+
+    B --> E["Quality Assurance"]
+    E --> F["Pytest"]
+    E --> G["Ruff"]
+
+    B --> H["Local Automation"]
+    H --> I["Code Review"]
+    H --> J["Post-Edit Validation"]
+    H --> K["Quality Check Runner"]
+
+    B --> L["Claude Code-Compatible Configuration"]
+    L --> M["CLAUDE.md"]
+    L --> N["Skills"]
+    L --> O["Hooks and Permissions"]
+
+    B --> P["Git and GitHub"]
+    P --> Q["GitHub Actions"]
+    Q --> R["Automated Tests"]
+    Q --> S["Ruff Validation"]
+```
+
+For a more detailed architecture breakdown, see [architecture.md](architecture.md).
+
 ## Author
 
 **Deepthi TS**
