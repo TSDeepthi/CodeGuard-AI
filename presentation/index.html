@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CodeGuard AI</title>
+  <meta name="description" content="A short animated introduction to CodeGuard AI: safer, cleaner, and more reliable development workflows.">
+  <meta name="theme-color" content="#14162b">
+  <meta property="og:title" content="CodeGuard AI">
+  <meta property="og:description" content="Building safer, cleaner and more reliable development workflows.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tsdeepthi.github.io/CodeGuard-AI/presentation/">
+  <meta property="og:image" content="https://tsdeepthi.github.io/CodeGuard-AI/presentation/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CodeGuard AI">
+  <meta name="twitter:description" content="Building safer, cleaner and more reliable development workflows.">
+  <meta name="twitter:image" content="https://tsdeepthi.github.io/CodeGuard-AI/presentation/og.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%237a5cff' d='M16 2.5 28 7.4v8.2c0 6.6-4.8 10.8-12 12.4C8.8 26.4 4 22.2 4 15.6V7.4L16 2.5z'/%3E%3Cpath d='M10.5 16.2 14 19.6 21.6 12' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path d="M12 3.2 19 6.1v5.6c0 4.4-3.1 7.2-7 8.3-3.9-1.1-7-3.9-7-8.3V6.1L12 3.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M8.8 12.1 11 14.3 15.4 9.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="10.5" cy="10.5" r="5.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M14.6 14.6 19 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24">
+      <path d="M19.5 12a7.5 7.5 0 1 1-2.1-5.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M19.8 4.8v4.2h-4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-code" viewBox="0 0 24 24">
+      <path d="M9 8 5 12l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="m15 8 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M5 12.5 9.2 17 19 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-list" viewBox="0 0 24 24">
+      <rect x="4" y="3.5" width="16" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="m8 9 1.6 1.6L13 7.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 14.5h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-term" viewBox="0 0 24 24">
+      <rect x="3.5" y="4.5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="m7.5 9.5 2.6 2-2.6 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12 14.5h4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M10.4 8.9v6.2L16.2 12 10.4 8.9z" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24">
+      <path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24">
+      <path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <div class="progress" id="progress"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"></use></svg>
+      <span>CodeGuard AI</span>
+    </div>
+    <p class="top-hint">Arrows move · H hides controls · ? for help</p>
+  </header>
+
+  <main class="viewport">
+    <div class="frame" id="frame">
+      <div class="stage" id="stage">
+
+        <section class="slide slide-cover is-current" data-title="CodeGuard AI" aria-roledescription="slide" aria-label="Slide 1 of 10. CodeGuard AI cover.">
+          <div class="sky sky-cover" aria-hidden="true">
+            <span class="blob blob-a"></span>
+            <span class="blob blob-b"></span>
+            <span class="blob blob-c"></span>
+          </div>
+          <div class="cover-grid">
+            <div class="cover-copy">
+              <p class="kicker rise" style="--d:.04s">Software quality, in practice</p>
+              <h1 class="rise" style="--d:.12s">
+                <span class="logo-line">CODEGUARD</span>
+                <span class="logo-line gradient-text">AI</span>
+              </h1>
+              <p class="lede rise" style="--d:.24s">Building <span class="mark">safer</span>, cleaner and more reliable development workflows.</p>
+              <ul class="pills rise" style="--d:.36s">
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"></use></svg> Test</li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"></use></svg> Review</li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-refresh"></use></svg> Automate</li>
+              </ul>
+              <p class="credit rise" style="--d:.48s">Built by Deepthi TS</p>
+            </div>
+
+            <div class="hero-art" aria-hidden="true">
+              <div class="halo"></div>
+              <svg class="ground-shadow" viewBox="0 0 200 40">
+                <ellipse cx="100" cy="20" rx="78" ry="12"/>
+              </svg>
+              <div class="orbit-root">
+                <div class="orbit orbit-a"><span class="orbit-chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-code"></use></svg></span></div>
+                <div class="orbit orbit-b"><span class="orbit-chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"></use></svg></span></div>
+                <div class="orbit orbit-c"><span class="orbit-chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg></span></div>
+              </div>
+              <div class="robot-pop">
+                <div class="robot-float">
+                  <svg class="robot-svg" viewBox="0 0 440 500">
+                    <defs>
+                      <linearGradient id="g-body" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#3d7eff"/>
+                        <stop offset="58%" stop-color="#6d5cff"/>
+                        <stop offset="100%" stop-color="#ff7d93"/>
+                      </linearGradient>
+                      <linearGradient id="g-eye" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#e8fbff"/>
+                        <stop offset="100%" stop-color="#6eb0ff"/>
+                      </linearGradient>
+                      <clipPath id="visor-clip">
+                        <rect x="122" y="156" width="196" height="68" rx="34"/>
+                      </clipPath>
+                    </defs>
+                    <rect class="ear" x="64" y="156" width="34" height="62" rx="16"/>
+                    <rect class="ear" x="342" y="156" width="34" height="62" rx="16"/>
+                    <rect class="head" x="90" y="84" width="260" height="206" rx="84"/>
+                    <ellipse cx="196" cy="124" rx="74" ry="26" fill="#ffffff" opacity=".7"/>
+                    <line x1="220" y1="84" x2="220" y2="46" stroke="#1c2140" stroke-width="8" stroke-linecap="round"/>
+                    <circle class="antenna-ball" cx="220" cy="34" r="16"/>
+                    <circle cx="214" cy="28" r="5" fill="#ffffff" opacity=".85"/>
+                    <rect x="122" y="156" width="196" height="68" rx="34" fill="#1c2140"/>
+                    <g clip-path="url(#visor-clip)">
+                      <rect class="visor-shine" x="100" y="148" width="36" height="84" rx="16"/>
+                    </g>
+                    <g class="eye">
+                      <rect x="148" y="170" width="44" height="40" rx="14" fill="url(#g-eye)"/>
+                      <circle cx="162" cy="182" r="6" fill="#ffffff"/>
+                    </g>
+                    <g class="eye eye-delay">
+                      <rect x="248" y="170" width="44" height="40" rx="14" fill="url(#g-eye)"/>
+                      <circle cx="262" cy="182" r="6" fill="#ffffff"/>
+                    </g>
+                    <path d="M178 240q42 28 84 0" fill="none" stroke="#1c2140" stroke-width="8" stroke-linecap="round"/>
+                    <g class="arm arm-left">
+                      <rect x="46" y="312" width="92" height="28" rx="14" fill="url(#g-body)"/>
+                      <circle cx="56" cy="326" r="16" fill="#ffffff"/>
+                    </g>
+                    <g class="arm arm-right">
+                      <rect x="302" y="312" width="92" height="28" rx="14" fill="url(#g-body)"/>
+                      <circle cx="384" cy="326" r="16" fill="#ffffff"/>
+                    </g>
+                    <rect x="128" y="262" width="184" height="150" rx="60" fill="url(#g-body)"/>
+                    <path d="M220 300c22 6 36 14 36 14v30c0 24-36 38-36 38s-36-14-36-38v-30s14-8 36-14z" fill="#ffffff"/>
+                    <polyline class="check" points="204,336 216,350 238,322"/>
+                    <rect x="158" y="400" width="44" height="28" rx="12" fill="#2a3158"/>
+                    <rect x="238" y="400" width="44" height="28" rx="12" fill="#2a3158"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span class="page-no">01</span>
+        </section>
+
+        <section class="slide slide-problem" data-title="The problem" aria-roledescription="slide" aria-label="Slide 2 of 10. The problem." aria-hidden="true">
+          <div class="sky sky-problem" aria-hidden="true">
+            <span class="blob blob-d"></span>
+            <span class="blob blob-e"></span>
+          </div>
+          <div class="problem-wrap">
+            <div class="problem-head">
+              <div>
+                <p class="kicker rise" style="--d:.04s">The problem</p>
+                <h1 class="rise" style="--d:.1s">How do we ensure quality?</h1>
+                <p class="lede rise" style="--d:.18s">Writing code is only one part.</p>
+              </div>
+              <p class="q-mark rise" style="--d:.08s" aria-hidden="true">?</p>
+            </div>
+            <div class="beats">
+              <article class="beat rise" style="--d:.22s">
+                <div class="bar" style="--bar:#3d7eff"></div>
+                <div class="beat-body">
+                  <span class="num">01</span>
+                  <div class="visual">
+                    <div class="paper">
+                      <p class="file-name">task_manager.py</p>
+                      <p class="fn-line"><b>def</b> add_task</p>
+                      <p class="fn-line"><b>def</b> complete_task</p>
+                      <p class="fn-line"><b>def</b> delete_task</p>
+                      <div class="seal ok" aria-hidden="true">
+                        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg>
+                      </div>
+                    </div>
+                  </div>
+                  <h2>The code is written.</h2>
+                </div>
+                <span class="join" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chevron"></use></svg></span>
+              </article>
+              <article class="beat rise" style="--d:.34s">
+                <div class="bar" style="--bar:#ff6d8a"></div>
+                <div class="beat-body">
+                  <span class="num">02</span>
+                  <div class="visual">
+                    <div class="paper worried">
+                      <p class="file-name">Saved is not proof</p>
+                      <p class="fn-line dim"><b>def</b> add_task</p>
+                      <p class="fn-line dim"><b>def</b> complete_task</p>
+                      <p class="fn-line dim"><b>def</b> delete_task</p>
+                      <div class="seal bad" aria-hidden="true">?</div>
+                    </div>
+                    <ul class="worries">
+                      <li class="w1">Empty title</li>
+                      <li class="w2">Repeated id</li>
+                      <li class="w3">Style issues</li>
+                    </ul>
+                  </div>
+                  <h2>It can still be wrong.</h2>
+                </div>
+                <span class="join" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chevron"></use></svg></span>
+              </article>
+              <article class="beat rise" style="--d:.46s">
+                <div class="bar" style="--bar:#7a5cff"></div>
+                <div class="beat-body">
+                  <span class="num">03</span>
+                  <div class="visual">
+                    <ul class="habits">
+                      <li><span class="ic blue"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"></use></svg></span> Test the behavior</li>
+                      <li><span class="ic violet"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"></use></svg></span> Review the code</li>
+                      <li><span class="ic coral"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-refresh"></use></svg></span> Repeat the checks</li>
+                    </ul>
+                  </div>
+                  <h2>Quality is a habit.</h2>
+                </div>
+              </article>
+            </div>
+          </div>
+          <p class="foot-brand">CodeGuard AI</p>
+          <span class="page-no">02</span>
+        </section>
+
+        <section class="slide slide-meet" data-title="Meet CodeGuard AI" aria-roledescription="slide" aria-label="Slide 3 of 10. Meet CodeGuard AI." aria-hidden="true">
+          <div class="sky sky-meet" aria-hidden="true">
+            <span class="blob blob-f"></span>
+            <span class="blob blob-g"></span>
+          </div>
+          <div class="meet-wrap">
+            <header class="meet-head">
+              <p class="kicker rise" style="--d:.04s">Meet CodeGuard AI</p>
+              <h1 class="rise" style="--d:.1s">A small Python app, kept honest.</h1>
+            </header>
+            <div class="meet-grid">
+              <article class="device rise" style="--d:.16s">
+                <div class="screen">
+                  <div class="screen-top">
+                    <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <strong>TaskFlow</strong>
+                    <span class="cmd">python main.py<span class="caret" aria-hidden="true"></span></span>
+                  </div>
+                  <div class="out">
+                    <p class="banner rise" style="--d:.28s">--- ALL TASKS ---</p>
+                    <p class="line rise" style="--d:.36s">1. Learn Python - <span class="ok">Completed</span></p>
+                    <p class="line rise" style="--d:.44s">2. Build CodeGuard AI - <span class="wait">Pending</span></p>
+                    <p class="line rise" style="--d:.52s">3. Publish project on GitHub - <span class="wait">Pending</span></p>
+                    <p class="banner gap rise" style="--d:.62s">--- PENDING TASKS ---</p>
+                    <p class="line rise" style="--d:.7s">Build CodeGuard AI</p>
+                    <p class="line rise" style="--d:.78s">Publish project on GitHub</p>
+                  </div>
+                </div>
+                <div class="base">
+                  <p>What TaskFlow can do</p>
+                  <ul>
+                    <li>Add</li>
+                    <li>Complete</li>
+                    <li>Delete</li>
+                    <li>List pending</li>
+                    <li>Unique IDs</li>
+                  </ul>
+                </div>
+              </article>
+
+              <div class="flow-col rise" style="--d:.2s">
+                <p class="flow-label">Checks that ran</p>
+                <div class="flow">
+                  <div class="flow-item" style="--d:.32s">
+                    <span class="bead bead-blue"></span>
+                    <div class="node">
+                      <span class="ic blue"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-list"></use></svg></span>
+                      <div>
+                        <p class="node-title">Pytest</p>
+                        <p class="node-sub">8 passing tests</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flow-item" style="--d:.46s">
+                    <span class="bead bead-violet"></span>
+                    <div class="node">
+                      <span class="ic violet"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"></use></svg></span>
+                      <div>
+                        <p class="node-title">Ruff</p>
+                        <p class="node-sub">Lint checks</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flow-item" style="--d:.6s">
+                    <span class="bead bead-coral"></span>
+                    <div class="node">
+                      <span class="ic coral"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-term"></use></svg></span>
+                      <div>
+                        <p class="node-title">Local Python</p>
+                        <p class="node-sub">Review, post-edit, quality runner</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flow-item" style="--d:.74s">
+                    <span class="bead bead-yellow"></span>
+                    <div class="node node-last">
+                      <span class="ic yellow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"></use></svg></span>
+                      <div>
+                        <p class="node-title">GitHub Actions</p>
+                        <p class="node-sub">Completed CI run</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="truth">
+              <div class="truth-card rise" style="--d:.5s">
+                <span class="tag ran">Ran</span>
+                <p>Pytest (8 passing tests), Ruff, three local Python scripts, and GitHub Actions CI.</p>
+              </div>
+              <div class="truth-card rise" style="--d:.58s">
+                <span class="tag wrote">Examples</span>
+                <p>Planning notes, CLAUDE.md, a review Skill, Hooks, and permissions. Claude Code did not run this project.</p>
+              </div>
+            </div>
+          </div>
+          <p class="foot-brand">CodeGuard AI</p>
+          <span class="page-no">03</span>
+        </section>
+
+        <section class="slide" data-title="The concepts we learned" aria-roledescription="slide" aria-label="Slide 4 of 10. The concepts we learned." aria-hidden="true">
+          <div class="sky sky-cover" aria-hidden="true"><span class="blob blob-a"></span><span class="blob blob-c"></span></div>
+          <div class="sheet">
+            <header>
+              <p class="kicker rise" style="--d:.04s">The concepts we learned</p>
+              <h1 class="rise" style="--d:.1s">From Claude Code in Action to Practical Engineering.</h1>
+            </header>
+            <ul class="concept-grid">
+              <li class="rise" style="--d:.16s"><span class="ic yellow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-list"></use></svg></span><h2>Plan Mode</h2><p>Plan the change before writing it.</p></li>
+              <li class="rise" style="--d:.22s"><span class="ic blue"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-code"></use></svg></span><h2>CLAUDE.md</h2><p>Project instructions the work should follow.</p></li>
+              <li class="rise" style="--d:.28s"><span class="ic violet"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-refresh"></use></svg></span><h2>Skills</h2><p>Reusable steps for a repeatable job.</p></li>
+              <li class="rise" style="--d:.34s"><span class="ic coral"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-term"></use></svg></span><h2>Hooks</h2><p>Actions tied to development events.</p></li>
+              <li class="rise" style="--d:.4s"><span class="ic blue"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"></use></svg></span><h2>Permission controls</h2><p>Allow, deny, or ask before a risky step.</p></li>
+              <li class="rise" style="--d:.46s"><span class="ic violet"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"></use></svg></span><h2>Context management</h2><p>Keep the right project notes in reach.</p></li>
+              <li class="rise" style="--d:.52s"><span class="ic coral"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"></use></svg></span><h2>Headless execution</h2><p>Run checks with no one at the keyboard.</p></li>
+            </ul>
+          </div>
+          <p class="foot-brand">CodeGuard AI</p>
+          <span class="page-no">04</span>
+        </section>
+
+        <section class="slide" data-title="Where we applied them" aria-roledescription="slide" aria-label="Slide 5 of 10. Where we applied the concepts." aria-hidden="true">
+          <div class="sky sky-meet" aria-hidden="true"><span class="blob blob-g"></span><span class="blob blob-f"></span></div>
+          <div class="sheet">
+            <header>
+              <p class="kicker rise" style="--d:.04s">Where we applied the concepts</p>
+              <h1 class="rise" style="--d:.1s">Learning is good. Applying is better.</h1>
+            </header>
+            <ul class="apply-grid">
+              <li class="rise" style="--d:.16s"><b>Plan Mode</b><span>A planning exercise: requirements, files, and steps. No Plan Mode session was run.</span></li>
+              <li class="rise" style="--d:.2s"><b>CLAUDE.md</b><span>Project instructions we wrote for this repository.</span></li>
+              <li class="rise" style="--d:.24s"><b>Skills</b><span>A Python review Skill in <em>.claude/skills/</em>.</span></li>
+              <li class="rise" style="--d:.28s"><b>Hooks</b><span>A Hook configuration we authored, plus a local post-edit script we tested separately.</span></li>
+              <li class="rise" style="--d:.32s"><b>Permissions</b><span>Allow, deny, and ask examples, with a safety note. Enforcement was not run.</span></li>
+              <li class="rise" style="--d:.36s"><b>Context</b><span>Instructions, planning, Skill, and permission notes, organised in the repo.</span></li>
+              <li class="rise" style="--d:.4s"><b>Headless</b><span>Our non-interactive Python quality-check runner. Not Claude Code headless mode.</span></li>
+              <li class="rise" style="--d:.44s"><b>CI</b><span>GitHub Actions runs Pytest and Ruff. That workflow completed.</span></li>
+            </ul>
+            <div class="truth">
+              <div class="truth-card rise" style="--d:.5s"><span class="tag wrote">Written</span><p>Claude Code-compatible files. Claude Code did not execute this project.</p></div>
+              <div class="truth-card rise" style="--d:.56s"><span class="tag ran">Ran</span><p>Local Python scripts and the GitHub Actions workflow.</p></div>
+            </div>
+          </div>
+          <p class="foot-brand">CodeGuard AI</p>
+          <span class="page-no">05</span>
+        </section>
+
+        <section class="slide" data-title="How it works" aria-roledescription="slide" aria-label="Slide 6 of 10. How the workflow works." aria-hidden="true">
+          <div class="sky sky-cover" aria-hidden="true"><span class="blob blob-b"></span><span class="blob blob-d"></span></div>
+          <div class="sheet sheet-pipe">
+            <header>
+              <p class="kicker rise" style="--d:.04s">Meet the CodeGuard AI workflow</p>
+              <h1 class="rise" style="--d:.1s">How does it work?</h1>
+            </header>
+            <div class="pipe rise" style="--d:.2s">
+              <span class="pipe-line" aria-hidden="true"></span>
+              <article class="pipe-step" style="--d:.25s"><span class="ic violet"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-code"></use></svg></span><h2>Developer</h2><p>Writes the task code.</p></article>
+              <article class="pipe-step" style="--d:.38s"><span class="ic blue"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-list"></use></svg></span><h2>TaskFlow</h2><p>Add, complete, delete.</p></article>
+              <article class="pipe-step" style="--d:.51s"><span class="ic blue"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg></span><h2>Pytest</h2><p>Automated tests.</p></article>
+              <article class="pipe-step" style="--d:.64s"><span class="ic violet"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"></use></svg></span><h2>Ruff</h2><p>Code quality.</p></article>
+              <article class="pipe-step" style="--d:.77s"><span class="ic coral"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"></use></svg></span><h2>Actions</h2><p>GitHub CI.</p></article>
+              <article class="pipe-step pipe-win" style="--d:.9s"><span class="ic yellow pop-check"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg></span><h2>Success</h2><p>The run is green.</p></article>
+            </div>
+            <p class="aside rise" style="--d:.7s">Also on the machine: a code review utility, a post-edit check, and a quality-check runner.</p>
+          </div>
+          <p class="foot-brand">CodeGuard AI</p>
+          <span class="page-no">06</span>
+        </section>
+
+        <section class="slide" data-title="The results" aria-roledescription="slide" aria-label="Slide 7 of 10. The results." aria-hidden="true">
+          <div class="sky sky-meet" aria-hidden="true"><span class="blob blob-g"></span><span class="blob blob-e"></span></div>
+          <div class="sheet">
+            <header>
+              <p class="kicker rise" style="--d:.04s">The results</p>
+              <h1 class="rise" style="--d:.1s">Proof, not just promises.</h1>
+            </header>
+            <ul class="score-grid">
+              <li class="rise" style="--d:.16s"><strong>8</strong><span>Pytest tests passing</span></li>
+              <li class="rise" style="--d:.24s"><strong class="tick">✓</strong><span>Ruff checks passing</span></li>
+              <li class="rise" style="--d:.32s"><strong class="tick">✓</strong><span>Local code review utility working</span></li>
+              <li class="rise" style="--d:.4s"><strong class="tick">✓</strong><span>Post-edit script caught an intentional error</span></li>
+              <li class="rise" style="--d:.48s"><strong class="tick">✓</strong><span>Quality-check runner working</span></li>
+              <li class="rise" style="--d:.56s"><strong class="tick">✓</strong><span>GitHub Actions CI completed</span></li>
+            </ul>
+          </div>
+          <p class="foot-brand">CodeGuard AI</p>
+          <span class="page-no">07</span>
+        </section>
+
+        <section class="slide" data-title="The challenges" aria-roledescription="slide" aria-label="Slide 8 of 10. The challenges." aria-hidden="true">
+          <div class="sky sky-problem" aria-hidden="true"><span class="blob blob-d"></span><span class="blob blob-e"></span></div>
+          <div class="sheet">
+            <header>
+              <p class="kicker rise" style="--d:.04s">The challenges we faced</p>
+              <h1 class="rise" style="--d:.1s">Bugs, errors &amp; a little chaos!</h1>
+            </header>
+            <ul class="fix-grid">
+              <li class="rise" style="--d:.16s"><i class="bug" aria-hidden="true"></i><p><b>Python bugs</b><span>Debugged with Pytest.</span></p></li>
+              <li class="rise" style="--d:.22s"><i class="bug" aria-hidden="true"></i><p><b>IDs reused after delete</b><span>Task IDs now stay unique.</span></p></li>
+              <li class="rise" style="--d:.28s"><i class="bug" aria-hidden="true"></i><p><b>Ruff findings</b><span>Imports organised. Unused imports removed.</span></p></li>
+              <li class="rise" style="--d:.34s"><i class="bug" aria-hidden="true"></i><p><b>Hook script lint</b><span>Subprocess errors handled explicitly.</span></p></li>
+              <li class="rise" style="--d:.4s"><i class="bug" aria-hidden="true"></i><p><b>Git divergence</b><span>Fetched, rebased, and resolved a README add/add conflict.</span></p></li>
+              <li class="rise" style="--d:.46s"><i class="bug warn" aria-hidden="true"></i><p><b>Actions warning</b><span>A Node.js deprecation warning. The CI run still succeeded.</span></p></li>
+            </ul>
+          </div>
+          <p class="foot-brand">CodeGuard AI</p>
+          <span class="page-no">08</span>
+        </section>
+
+        <section class="slide" data-title="Where these ideas fit" aria-roledescription="slide" aria-label="Slide 9 of 10. Where these concepts can be used." aria-hidden="true">
+          <div class="sky sky-cover" aria-hidden="true"><span class="blob blob-c"></span><span class="blob blob-b"></span></div>
+          <div class="sheet">
+            <header>
+              <p class="kicker rise" style="--d:.04s">Where can we use these concepts?</p>
+              <h1 class="rise" style="--d:.1s">This is bigger than one project.</h1>
+            </header>
+            <ul class="world-grid">
+              <li class="rise" style="--d:.16s"><span class="ic blue"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-list"></use></svg></span><h2>Engineering teams</h2><p>Shared instructions so the work starts the same way.</p></li>
+              <li class="rise" style="--d:.22s"><span class="ic violet"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-refresh"></use></svg></span><h2>AI-assisted work</h2><p>Skills and workflows people can reuse.</p></li>
+              <li class="rise" style="--d:.28s"><span class="ic coral"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"></use></svg></span><h2>DevOps</h2><p>Checks that run before a change is merged.</p></li>
+              <li class="rise" style="--d:.34s"><span class="ic yellow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"></use></svg></span><h2>Security</h2><p>Boundaries around risky actions and secrets.</p></li>
+              <li class="rise" style="--d:.4s"><span class="ic blue"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"></use></svg></span><h2>Quality</h2><p>Tests and review on the code that changes.</p></li>
+              <li class="rise" style="--d:.46s"><span class="ic violet"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-code"></use></svg></span><h2>Many teams</h2><p>The same habits, repeated across a company.</p></li>
+            </ul>
+            <p class="aside rise" style="--d:.54s">These are places the ideas can go. CodeGuard AI is the small project that practices them.</p>
+          </div>
+          <p class="foot-brand">CodeGuard AI</p>
+          <span class="page-no">09</span>
+        </section>
+
+        <section class="slide" data-title="Close" aria-roledescription="slide" aria-label="Slide 10 of 10. Closing." aria-hidden="true">
+          <div class="sky sky-cover" aria-hidden="true"><span class="blob blob-a"></span><span class="blob blob-b"></span></div>
+          <div class="close-grid">
+            <div class="close-copy">
+              <p class="kicker rise" style="--d:.04s">CodeGuard AI</p>
+              <h1 class="rise" style="--d:.12s">Built to guard code quality.</h1>
+              <p class="lede rise" style="--d:.22s">Learning the concepts was step one. Building something with them was step two.</p>
+              <a class="repo rise" style="--d:.34s" href="https://github.com/TSDeepthi/CodeGuard-AI">github.com/TSDeepthi/CodeGuard-AI</a>
+              <p class="credit rise" style="--d:.44s">Open the repository and look around.</p>
+            </div>
+            <div class="close-art" aria-hidden="true">
+              <div class="halo"></div>
+              <div class="robot-float">
+                <svg class="robot-svg" viewBox="0 0 440 500">
+                  <defs>
+                    <linearGradient id="g-body-end" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#3d7eff"/>
+                      <stop offset="58%" stop-color="#6d5cff"/>
+                      <stop offset="100%" stop-color="#ff7d93"/>
+                    </linearGradient>
+                    <linearGradient id="g-eye-end" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#e8fbff"/>
+                      <stop offset="100%" stop-color="#6eb0ff"/>
+                    </linearGradient>
+                    <clipPath id="visor-clip-end">
+                      <rect x="122" y="156" width="196" height="68" rx="34"/>
+                    </clipPath>
+                  </defs>
+                  <rect class="ear" x="64" y="156" width="34" height="62" rx="16"/>
+                  <rect class="ear" x="342" y="156" width="34" height="62" rx="16"/>
+                  <rect class="head" x="90" y="84" width="260" height="206" rx="84"/>
+                  <ellipse cx="196" cy="124" rx="74" ry="26" fill="#ffffff" opacity=".7"/>
+                  <line x1="220" y1="84" x2="220" y2="46" stroke="#1c2140" stroke-width="8" stroke-linecap="round"/>
+                  <circle class="antenna-ball" cx="220" cy="34" r="16"/>
+                  <circle cx="214" cy="28" r="5" fill="#ffffff" opacity=".85"/>
+                  <rect x="122" y="156" width="196" height="68" rx="34" fill="#1c2140"/>
+                  <g clip-path="url(#visor-clip-end)">
+                    <rect class="visor-shine" x="100" y="148" width="36" height="84" rx="16"/>
+                  </g>
+                  <g class="eye">
+                    <rect x="148" y="170" width="44" height="40" rx="14" fill="url(#g-eye-end)"/>
+                    <circle cx="162" cy="182" r="6" fill="#ffffff"/>
+                  </g>
+                  <g class="eye eye-delay">
+                    <rect x="248" y="170" width="44" height="40" rx="14" fill="url(#g-eye-end)"/>
+                    <circle cx="262" cy="182" r="6" fill="#ffffff"/>
+                  </g>
+                  <path d="M178 240q42 28 84 0" fill="none" stroke="#1c2140" stroke-width="8" stroke-linecap="round"/>
+                  <g class="arm arm-left">
+                    <rect x="46" y="312" width="92" height="28" rx="14" fill="url(#g-body-end)"/>
+                    <circle cx="56" cy="326" r="16" fill="#ffffff"/>
+                  </g>
+                  <g class="arm arm-right">
+                    <rect x="302" y="312" width="92" height="28" rx="14" fill="url(#g-body-end)"/>
+                    <circle cx="384" cy="326" r="16" fill="#ffffff"/>
+                  </g>
+                  <rect x="128" y="262" width="184" height="150" rx="60" fill="url(#g-body-end)"/>
+                  <path d="M220 300c22 6 36 14 36 14v30c0 24-36 38-36 38s-36-14-36-38v-30s14-8 36-14z" fill="#ffffff"/>
+                  <polyline class="check" points="204,336 216,350 238,322"/>
+                  <rect x="158" y="400" width="44" height="28" rx="12" fill="#2a3158"/>
+                  <rect x="238" y="400" width="44" height="28" rx="12" fill="#2a3158"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <span class="page-no">10</span>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="chrome" id="chrome">
+    <div class="chrome-group">
+      <button type="button" class="icon-btn" id="prev" aria-label="Previous slide" disabled>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chevron-left"></use></svg>
+      </button>
+      <div class="dots" id="dots"></div>
+      <p class="count"><span id="now">1</span><span class="slash">/</span><span id="total">10</span></p>
+      <button type="button" class="icon-btn next-btn" id="next" aria-label="Next slide">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chevron"></use></svg>
+      </button>
+    </div>
+    <div class="chrome-group">
+      <button type="button" class="text-btn" id="fullscreen" aria-pressed="false">Full screen</button>
+      <button type="button" class="text-btn" id="hide-chrome">Hide</button>
+      <button type="button" class="text-btn" id="help-open" aria-label="Keyboard help">?</button>
+    </div>
+  </footer>
+
+  <button type="button" class="reveal" id="reveal" hidden>Show controls</button>
+
+  <div class="help" id="help" hidden>
+    <div class="help-card" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <p class="kicker">Presenting</p>
+      <h2 id="help-title">Move through the preview</h2>
+      <ul class="help-list">
+        <li><span>Next</span><span><kbd>→</kbd> <kbd>Space</kbd></span></li>
+        <li><span>Back</span><span><kbd>←</kbd></span></li>
+        <li><span>Jump</span><span><kbd>Home</kbd> <kbd>End</kbd> <kbd>1</kbd>–<kbd>9</kbd> <kbd>0</kbd></span></li>
+        <li><span>Hide controls</span><span><kbd>H</kbd></span></li>
+        <li><span>Full screen</span><span><kbd>F</kbd></span></li>
+        <li><span>Close this</span><span><kbd>Esc</kbd></span></li>
+      </ul>
+      <p class="help-note">You can also swipe, or use the buttons under the slide. Press 0 for the last slide.</p>
+      <button type="button" class="close-help" id="help-close">Close</button>
+    </div>
+  </div>
+
+  <p class="sr-only" id="live" aria-live="polite"></p>
+  <noscript><p class="noscript">JavaScript is off, so this stays on the cover. Turn it on to move between the ten slides.</p></noscript>
+  <script src="app.js"></script>
+</body>
+</html>
